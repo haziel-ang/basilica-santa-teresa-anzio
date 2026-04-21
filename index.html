@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basilica di Santa Teresa — Anzio | FAI Gruppo Anzio-Nettuno</title>
+  <meta name="description" content="Guida FAI alla Basilica di Santa Teresa di Lisieux ad Anzio, a cura del Gruppo FAI Anzio-Nettuno." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Lato:wght@300;400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" />
+  <style>
+    :root {
+      --fai-orange:   #C8471A;
+      --fai-orange-d: #9E3210;
+      --fai-orange-l: #E8632E;
+      --fai-cream:    #FAF7F2;
+      --fai-cream-2:  #F3EEE7;
+      --fai-cream-3:  #E9E2D7;
+      --fai-brown:    #2A1C0E;
+      --fai-brown-m:  #5C3D1A;
+      --fai-brown-l:  #8B6239;
+      --fai-gold:     #C8971A;
+      --fai-gold-l:   #E5B935;
+      --fai-divider:  #D9D0C2;
+      --text-primary: #1E1208;
+      --text-body:    #3D2B14;
+      --text-muted:   #7A6347;
+      --font-title:   'Playfair Display', Georgia, serif;
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-ui:      'Lato', system-ui, sans-serif;
+      --shadow-sm:    0 1px 3px rgba(42,28,14,.10);
+      --shadow-md:    0 4px 16px rgba(42,28,14,.13);
+      --shadow-lg:    0 10px 40px rgba(42,28,14,.18);
+      --radius:       6px;
+      --radius-lg:    12px;
+      --transition:   .25s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--fai-cream); color: var(--text-body); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--fai-orange); text-decoration: none; }
+    a:hover { color: var(--fai-orange-d); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp .6s ease both; }
+    .delay-1 { animation-delay: .12s; }
+    .delay-2 { animation-delay: .24s; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-divider { border: none; border-top: 1px solid var(--fai-divider); margin: 0; }
+    .fai-badge { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+    .fai-badge__icon { width: 36px; height: 36px; background: var(--fai-orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .fai-badge__icon svg { width: 22px; height: 22px; fill: #fff; }
+    .fai-badge__abbr { font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; color: var(--fai-orange); letter-spacing: .04em; }
+    .fai-badge__full { font-family: var(--font-ui); font-size: .68rem; color: var(--text-muted); letter-spacing: .05em; text-transform: uppercase; }
+    .page-nav { background: rgba(250,247,242,.97); backdrop-filter: blur(8px); border-bottom: 1px solid var(--fai-divider); position: sticky; top: 0; z-index: 200; padding: .7rem 0; }
+    .page-nav .container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+    .page-nav__links { display: flex; gap: 1.5rem; list-style: none; }
+    .page-nav__links a { font-family: var(--font-ui); font-size: .82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; transition: color var(--transition); }
+    .page-nav__links a:hover { color: var(--fai-orange); }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.6rem; border-radius: var(--radius); font-family: var(--font-ui); font-size: .92rem; font-weight: 700; border: 2px solid transparent; cursor: pointer; transition: all var(--transition); text-decoration: none; }
+    .btn-primary { background: var(--fai-orange); color: #fff; border-color: var(--fai-orange); }
+    .btn-primary:hover { background: var(--fai-orange-d); color: #fff; }
+    .btn-sm { padding: .45rem 1rem; font-size: .82rem; }
+    .page-hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; overflow: hidden; background: var(--fai-brown); }
+    .page-hero__bg { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; filter: brightness(.5); background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Ste_Th%C3%A9r%C3%A8se_de_Lisieux_%281873-1897%29.jpg/640px-Ste_Th%C3%A9r%C3%A8se_de_Lisieux_%281873-1897%29.jpg'); }
+    .page-hero__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,14,6,.9) 0%, rgba(26,14,6,.4) 55%, transparent 100%); }
+    .page-hero__content { position: relative; padding: 4rem 0 3.5rem; width: 100%; }
+    .page-hero__breadcrumb { font-family: var(--font-ui); font-size: .78rem; color: rgba(250,247,242,.65); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .9rem; display: flex; align-items: center; gap: .4rem; }
+    .page-hero__breadcrumb span { color: var(--fai-gold-l); }
+    .page-hero__title { font-family: var(--font-title); font-size: clamp(2rem, 5.5vw, 3.8rem); font-weight: 900; color: var(--fai-cream); line-height: 1.1; max-width: 820px; }
+    .page-hero__subtitle { font-family: var(--font-ui); font-size: 1.1rem; color: rgba(250,247,242,.8); margin-top: .9rem; max-width: 640px; line-height: 1.5; }
+    .page-hero__meta { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.4rem; }
+    .page-hero__meta-item { display: flex; align-items: center; gap: .4rem; font-family: var(--font-ui); font-size: .82rem; color: rgba(250,247,242,.75); }
+    .page-hero__meta-item strong { color: var(--fai-gold-l); font-weight: 700; }
+    .section { padding: 4.5rem 0; }
+    .section-inner { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
+    @media (min-width: 900px) { .section-inner.two-col { grid-template-columns: 2fr 1fr; } }
+    .section-label { font-family: var(--font-ui); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fai-orange); margin-bottom: .6rem; }
+    .section-title { font-family: var(--font-title); font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; color: var(--text-primary); line-height: 1.2; margin-bottom: 1.25rem; }
+    .section-body { font-family: var(--font-body); font-size: 1.05rem; color: var(--text-body); line-height: 1.85; }
+    .section-body p + p { margin-top: 1em; }
+    .key-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .key-card { background: #fff; border: 1px solid var(--fai-divider); border-radius: var(--radius-lg); padding: 1.1rem 1.25rem; display: flex; align-items: flex-start; gap: .85rem; box-shadow: var(--shadow-sm); }
+    .key-card__icon { width: 38px; height: 38px; flex-shrink: 0; background: var(--fai-cream-2); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .key-card__label { font-family: var(--font-ui); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); font-weight: 700; }
+    .key-card__value { font-family: var(--font-ui); font-size: .95rem; color: var(--text-primary); font-weight: 600; margin-top: .15rem; }
+    #section-storia { background: var(--fai-cream-2); }
+    .storia-text { columns: 1; column-gap: 2.5rem; }
+    @media (min-width: 900px) { .storia-text { columns: 2; } }
+    .storia-text p { break-inside: avoid; margin-bottom: 1.25em; font-size: 1.05rem; line-height: 1.85; }
+    .storia-pull-quote { break-inside: avoid; border-left: 4px solid var(--fai-gold); padding: .75rem 1.25rem; margin: 1.5rem 0; font-family: var(--font-title); font-style: italic; font-size: 1.2rem; color: var(--fai-brown-m); line-height: 1.5; background: rgba(200,151,26,.07); border-radius: 0 var(--radius) var(--radius) 0; }
+    #section-galleria { background: var(--fai-cream-3); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .75rem; margin-top: 2rem; }
+    .gallery-item { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/3; position: relative; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item__caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(26,14,6,.7)); color: rgba(250,247,242,.9); font-family: var(--font-ui); font-size: .75rem; padding: .5rem .75rem .6rem; }
+    .gallery-item.featured { grid-column: span 2; grid-row: span 2; }
+    #section-timeline { background: #fff; }
+    .timeline { position: relative; margin-top: 2.5rem; padding-left: 2rem; }
+    .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--fai-orange), var(--fai-gold)); border-radius: 2px; }
+    .timeline-item { position: relative; margin-bottom: 2rem; padding-left: 1.5rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -2rem; top: .35rem; width: 12px; height: 12px; background: var(--fai-orange); border: 3px solid var(--fai-cream); border-radius: 50%; box-shadow: 0 0 0 2px var(--fai-orange); }
+    .timeline-item__date { font-family: var(--font-ui); font-size: .8rem; font-weight: 700; color: var(--fai-orange); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .3rem; }
+    .timeline-item__title { font-family: var(--font-title); font-size: 1.1rem; color: var(--text-primary); font-weight: 600; margin-bottom: .35rem; }
+    .timeline-item__desc { font-family: var(--font-body); font-size: .95rem; color: var(--text-muted); line-height: 1.65; }
+    .page-footer { background: var(--fai-brown); color: rgba(250,247,242,.75); padding: 3rem 0; }
+    .page-footer .container { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 700px) { .page-footer .container { grid-template-columns: 1fr 1fr; } }
+    .footer-brand .fai-badge__abbr { color: var(--fai-gold-l); }
+    .footer-brand .fai-badge__full { color: rgba(250,247,242,.45); }
+    .footer-brand__tagline { font-family: var(--font-ui); font-size: .82rem; color: rgba(250,247,242,.5); margin-top: .5rem; line-height: 1.5; }
+    .footer-credits__title { font-family: var(--font-ui); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: rgba(250,247,242,.4); margin-bottom: .6rem; }
+    .footer-credits p { font-family: var(--font-ui); font-size: .85rem; color: rgba(250,247,242,.65); line-height: 1.7; }
+    .footer-credits strong { color: rgba(250,247,242,.9); }
+    .footer-bottom { border-top: 1px solid rgba(250,247,242,.1); margin-top: 2rem; padding-top: 1.25rem; font-family: var(--font-ui); font-size: .78rem; color: rgba(250,247,242,.35); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+    @media (max-width: 600px) {
+      .page-nav__links { display: none; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item.featured { grid-column: span 1; grid-row: span 1; }
+      .storia-text { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="page-nav" aria-label="Navigazione">
+    <div class="container">
+      <a href="https://haziel-ang.github.io/fai-template/" class="fai-badge" aria-label="FAI">
+        <div class="fai-badge__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>
+        <div class="fai-badge__text"><div class="fai-badge__abbr">FAI</div><div class="fai-badge__full">Fondo per l'Ambiente Italiano</div></div>
+      </a>
+      <ul class="page-nav__links">
+        <li><a href="#section-intro">Introduzione</a></li>
+        <li><a href="#section-storia">Storia</a></li>
+        <li><a href="#section-galleria">Galleria</a></li>
+        <li><a href="#section-timeline">Cronologia</a></li>
+      </ul>
+      <a href="https://fondoambiente.it" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Visita il FAI</a>
+    </div>
+  </nav>
+  <section class="page-hero" aria-label="Basilica di Santa Teresa, Anzio">
+    <div class="page-hero__bg" role="img" aria-label="Basilica di Santa Teresa di Lisieux, Anzio"></div>
+    <div class="page-hero__overlay" aria-hidden="true"></div>
+    <div class="page-hero__content">
+      <div class="container">
+        <div class="page-hero__breadcrumb">FAI &mdash; <span>Gruppo Anzio-Nettuno</span> <span aria-hidden="true"> &rsaquo; </span> <span>Anzio</span></div>
+        <h1 class="page-hero__title fade-up">Basilica di Santa Teresa di Lisieux</h1>
+        <p class="page-hero__subtitle fade-up delay-1">Un santuario di fede e devozione sul litorale laziale, dedicato alla patrona delle missioni e Dottore della Chiesa</p>
+        <div class="page-hero__meta fade-up delay-2">
+          <div class="page-hero__meta-item"><span aria-hidden="true">&#128197;</span><strong>Prima met&agrave; del XX secolo</strong></div>
+          <div class="page-hero__meta-item"><span aria-hidden="true">&#128205;</span><strong>Anzio, Lazio</strong></div>
+          <div class="page-hero__meta-item"><span aria-hidden="true">&#127963;</span><strong>Basilica Minore e Santuario</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="section-intro" aria-labelledby="intro-heading">
+    <div class="container">
+      <div class="section-inner two-col">
+        <div>
+          <div class="section-label">Introduzione</div>
+          <h2 class="section-title" id="intro-heading">Il Santuario della Piccola Fiamma</h2>
+          <div class="section-body">
+            <p>La Basilica di Santa Teresa di Lisieux ad Anzio &egrave; uno dei luoghi di culto pi&ugrave; significativi del litorale laziale.</p>
+            <p>Dedicata a Th&eacute;r&egrave;se de l'Enfant-J&eacute;sus et de la Sainte-Face &mdash; la &ldquo;piccola fiamma&rdquo; della spiritualit&agrave; cristiana del XX secolo &mdash; il santuario custodisce un legame profondo tra la tradizione carmelitana e la comunit&agrave; locale di Anzio-Nettuno.</p>
+            <p>Il FAI Gruppo Anzio-Nettuno promuove la conoscenza e la valorizzazione di questo patrimonio religioso, inserendolo nel pi&ugrave; ampio racconto della storia artistica e spirituale del territorio pontino.</p>
+          </div>
+        </div>
+        <aside>
+          <div class="key-cards" aria-label="Dati del sito">
+            <div class="key-card"><div class="key-card__icon">&#127963;</div><div><div class="key-card__label">Tipologia</div><div class="key-card__value">Basilica Minore / Santuario</div></div></div>
+            <div class="key-card"><div class="key-card__icon">&#128205;</div><div><div class="key-card__label">Indirizzo</div><div class="key-card__value">Anzio, Citt&agrave; Metropolitana di Roma Capitale</div></div></div>
+            <div class="key-card"><div class="key-card__icon">&#9962;</div><div><div class="key-card__label">Patrona</div><div class="key-card__value">Santa Teresa di Lisieux (1 ottobre)</div></div></div>
+            <div class="key-card"><div class="key-card__icon">&#128197;</div><div><div class="key-card__label">Periodo</div><div class="key-card__value">Prima met&agrave; del XX secolo</div></div></div>
+            <div class="key-card"><div class="key-card__icon">&#127891;</div><div><div class="key-card__label">Status</div><div class="key-card__value">Dottore della Chiesa dal 1997</div></div></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider" />
+  <section class="section" id="section-storia" aria-labelledby="storia-heading">
+    <div class="container">
+      <div class="section-label">Storia</div>
+      <h2 class="section-title" id="storia-heading">Una Santa per il Novecento</h2>
+      <div class="storia-text">
+        <p>Marie-Fran&ccedil;oise-Th&eacute;r&egrave;se Martin nacque ad Alen&ccedil;on, in Normandia, il 2 gennaio 1873, quarta figlia sopravvissuta di Louis Martin e Z&eacute;lie Gu&eacute;rin.</p>
+        <blockquote class="storia-pull-quote">&ldquo;Voglio passare il mio cielo a fare del bene sulla terra.&rdquo;<br /><cite style="font-size:.85em;font-style:normal;color:var(--text-muted);">&mdash; Santa Teresa di Lisieux</cite></blockquote>
+        <p>A soli quindici anni, Th&eacute;r&egrave;se entr&ograve; nel Carmelo di Lisieux. L&igrave; elabor&ograve; la sua celebre &ldquo;piccola via&rdquo; &mdash; una spiritualit&agrave; dell'abbandono fiducioso a Dio nella semplicit&agrave; delle azioni quotidiane.</p>
+        <p>La sua esistenza terrena si concluse il 30 settembre 1897, consumata dalla tubercolosi, a soli 24 anni. Lasci&ograve; tuttavia un'eredit&agrave; immensa: la sua autobiografia <em>Storia di un'anima</em>, tradotta in decine di lingue e distribuita in milioni di copie.</p>
+        <p>Il 17 maggio 1925, Papa Pio XI la proclam&ograve; santa di fronte a 500.000 fedeli in Piazza San Pietro. Il culto si diffuse rapidamente in tutta Italia, incluso il litorale laziale.</p>
+        <p>Nel 1997 Giovanni Paolo II proclam&ograve; Teresa di Lisieux 33&ordf; Dottore della Chiesa, riconoscendo l'eccezionale profondit&agrave; del suo magistero spirituale. Da quel momento il santuario di Anzio acquis&igrave; ulteriore rilevanza nel panorama dei luoghi di pellegrinaggio italiani.</p>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider" />
+  <section class="section" id="section-galleria" aria-labelledby="galleria-heading">
+    <div class="container">
+      <div class="section-label">Galleria</div>
+      <h2 class="section-title" id="galleria-heading">Immagini</h2>
+      <div class="gallery-grid" role="list">
+        <div class="gallery-item featured" role="listitem">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Ste_therese_de_lisieux.jpg/640px-Ste_therese_de_lisieux.jpg" alt="Santa Teresa di Lisieux" loading="lazy" />
+          <div class="gallery-item__caption">Santa Teresa di Lisieux — Fotografia storica (Wikimedia Commons)</div>
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Anzio_-_litorale.jpg/640px-Anzio_-_litorale.jpg" alt="Il litorale di Anzio" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <div class="gallery-item__caption">Il litorale di Anzio, Lazio</div>
+        </div>
+        <div class="gallery-item" role="listitem">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Therese_de_l_enfant_Jesus.jpg/480px-Therese_de_l_enfant_Jesus.jpg" alt="Therese Martin" loading="lazy" onerror="this.parentElement.style.display='none'" />
+          <div class="gallery-item__caption">Th&eacute;r&egrave;se Martin in giovane et&agrave;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider" />
+  <section class="section" id="section-timeline" aria-labelledby="timeline-heading">
+    <div class="container">
+      <div class="section-label">Cronologia</div>
+      <h2 class="section-title" id="timeline-heading">Tappe storiche</h2>
+      <div class="timeline" role="list">
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1873</div><div class="timeline-item__title">Nascita di Th&eacute;r&egrave;se Martin</div><div class="timeline-item__desc">Nasce ad Alen&ccedil;on il 2 gennaio 1873, da Louis Martin e Z&eacute;lie Gu&eacute;rin.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1887</div><div class="timeline-item__title">Pellegrinaggio in Italia</div><div class="timeline-item__desc">Compie un pellegrinaggio a Roma con il padre Louis, attraversando l'Italia.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1888</div><div class="timeline-item__title">Ingresso al Carmelo di Lisieux</div><div class="timeline-item__desc">A quindici anni entra nel Carmelo, dove elabora la sua &ldquo;piccola via&rdquo; spirituale.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1897</div><div class="timeline-item__title">Morte di Th&eacute;r&egrave;se — 30 settembre</div><div class="timeline-item__desc">Si spegne a 24 anni. Lascia <em>Storia di un'anima</em>, uno dei testi religiosi pi&ugrave; letti al mondo.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1923</div><div class="timeline-item__title">Beatificazione</div><div class="timeline-item__desc">Papa Pio XI proclama beata Th&eacute;r&egrave;se il 29 aprile 1923, soli 26 anni dopo la sua morte.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1925</div><div class="timeline-item__title">Canonizzazione</div><div class="timeline-item__desc">Il 17 maggio 1925, Pio XI canonizza Teresa davanti a 500.000 fedeli in Piazza San Pietro.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1944</div><div class="timeline-item__title">Anzio nella storia mondiale</div><div class="timeline-item__desc">Lo sbarco alleato (22 gennaio 1944) porta Anzio sulla scena mondiale. Il santuario diventa rifugio spirituale.</div></div>
+        <div class="timeline-item" role="listitem"><div class="timeline-item__date">1997</div><div class="timeline-item__title">Dottore della Chiesa</div><div class="timeline-item__desc">Giovanni Paolo II proclama Teresa 33&ordf; Dottore della Chiesa.</div></div>
+      </div>
+    </div>
+  </section>
+  <footer class="page-footer" aria-label="Footer">
+    <div class="container">
+      <div class="footer-brand">
+        <div class="fai-badge">
+          <div class="fai-badge__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg></div>
+          <div class="fai-badge__text"><div class="fai-badge__abbr">FAI</div><div class="fai-badge__full">Fondo per l'Ambiente Italiano</div></div>
+        </div>
+        <p class="footer-brand__tagline">Il FAI protegge e valorizza il patrimonio culturale e naturale italiano.</p>
+      </div>
+      <div class="footer-credits">
+        <div class="footer-credits__title">Crediti</div>
+        <p><strong>Gruppo FAI Anzio-Nettuno</strong><br />A cura di <strong>Riccardo Pau</strong></p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 FAI &mdash; Fondo per l'Ambiente Italiano. Tutti i diritti riservati.</span>
+        <span>Generato con FAI Template &middot; Gruppo Anzio-Nettuno</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
